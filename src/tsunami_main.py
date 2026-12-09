@@ -38,7 +38,6 @@ import populate_per_sq_ft_avg_val
 import populate_pop_fields
 import populate_occupancy_type
 import populate_site_elevation
-import populate_socc_type_id
 import populate_val_cont
 import populate_val_struct
 
@@ -218,10 +217,6 @@ def main(
     print("Populating the Content Deductible fields...")
     populate_content_deduct.main(in_fc=fc_path)
 
-    # Populate the SOccTypeID field
-    print("Populating the SOccTypeID field...")
-    populate_socc_type_id.main(in_fc=fc_path)
-
     # Populate the FoundTypeID field
     print("Populating the FoundTypeID field...")
     populate_found_type_id.main(in_fc=fc_path)
@@ -244,7 +239,7 @@ def main(
 
     # Populate the Occupancy_Type
     print("Populating the Occupancy_Type field...")
-    populate_occupancy_type.main(in_fc=fc_path)
+    populate_occupancy_type.main(in_fc=fc_path, basket_type=basket_name)
 
     # Populate the PerSqftAvgVal field
     print("Populating the PerSqftAvgVal field...")
@@ -297,35 +292,20 @@ if __name__ == "__main__":
     in_dem = os.path.join(data_folder, "NED_1_3.gdb\\ned_1_3_elev_m")
     census_pop_fc = os.path.join(data_folder, "Census_Data.gdb\\Census_Tract_2010")
     census_blocks = os.path.join(data_folder, "Census_Data.gdb\\Census_Blocks")
-    ubc_97_fc = os.path.join(
-        data_folder, "2023-06-28-ReferenceData.gdb\\Tracts_2020_BCAT_lookup_wUBC97"
-    )
-    tsunami_fc = os.path.join(
-        data_folder,
-        "ASCE_Tsunami_Design_Zones.gdb\\ts2022_Tsunami_Design_Zone_Clipped_To_Shoreline",
-    )
+    ubc_97_fc = os.path.join(data_folder, "2023-06-28-ReferenceData.gdb\\Tracts_2020_BCAT_lookup_wUBC97")
+    tsunami_fc = os.path.join(data_folder, "ASCE_Tsunami_Design_Zones.gdb\\ts2022_Tsunami_Design_Zone_Clipped_To_Shoreline")
 
     PROCESS_DICT = {
-        # "Alaska_uni": os.path.join(data_folder, "Milliman_Uniform\\AK_uni.csv"),
+        "Alaska_uni": os.path.join(data_folder, "Milliman_Uniform\\AK_uni.csv"),
         "California_uni": os.path.join(data_folder, "Milliman_Uniform\\CA_uni.csv"),
-        # "Hawaii_uni": os.path.join(data_folder, "Milliman_Uniform\\HI_uni.csv"),
-        # "Oregon_uni": os.path.join(data_folder, "Milliman_Uniform\\OR_uni.csv"),
-        # "Washington_uni": os.path.join(data_folder, "Milliman_Uniform\\WA_uni.csv"),
-        # "Alaska_unc": os.path.join(
-        #     data_folder, "Milliman_Uncorrelated\\AK_tsu_unc_mb.csv"
-        # ),
-        # "California_unc": os.path.join(
-        #     data_folder, "Milliman_Uncorrelated\\CA_tsu_unc_mb.csv"
-        # ),
-        # "Hawaii_unc": os.path.join(
-        #     data_folder, "Milliman_Uncorrelated\\HI_tsu_unc_mb.csv"
-        # ),
-        # "Oregon_unc": os.path.join(
-        #     data_folder, "Milliman_Uncorrelated\\OR_tsu_unc_mb.csv"
-        # ),
-        # "Washington_unc": os.path.join(
-        #     data_folder, "Milliman_Uncorrelated\\WA_tsu_unc_mb.csv"
-        # ),
+        "Hawaii_uni": os.path.join(data_folder, "Milliman_Uniform\\HI_uni.csv"),
+        "Oregon_uni": os.path.join(data_folder, "Milliman_Uniform\\OR_uni.csv"),
+        "Washington_uni": os.path.join(data_folder, "Milliman_Uniform\\WA_uni.csv"),
+        "Alaska_unc": os.path.join(data_folder, "Milliman_Uncorrelated\\AK_tsu_unc_mb.csv"),
+        "California_unc": os.path.join(data_folder, "Milliman_Uncorrelated\\CA_tsu_unc_mb.csv"),
+        "Hawaii_unc": os.path.join(data_folder, "Milliman_Uncorrelated\\HI_tsu_unc_mb.csv"),
+        "Oregon_unc": os.path.join(data_folder, "Milliman_Uncorrelated\\OR_tsu_unc_mb.csv"),
+        "Washington_unc": os.path.join(data_folder, "Milliman_Uncorrelated\\WA_tsu_unc_mb.csv"),
     }
 
     for key, value in PROCESS_DICT.items():
