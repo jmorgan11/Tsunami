@@ -206,16 +206,16 @@ def main(in_fc):
     Returns:
         None
     """
-    print("\tCalculating no Basement...")
+    # Calculating no Basement
     calc_no_basement(in_fc=in_fc)
 
-    print("\tGetting unique FIPs codes...")
+    # Getting unique FIPs codes
     fips_codes = get_fips_list(in_fc=in_fc)
 
-    print("\tCalculating Building Value Average field...")
+    # Calculating Building Value Average field
     calc_building_value_average_field(in_fc=in_fc, in_fips_list=fips_codes)
 
-    print("\tCalculating with Basement...")
+    # Calculating with Basement
     calc_with_basement(in_fc=in_fc)
 
 
