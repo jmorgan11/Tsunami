@@ -36,7 +36,6 @@ Additional fields to calculate for BLDG_TYPE = RESIDENTIAL_UNIT only.
     Calculate field to equal “FIRST_FLOOR_ELEV” minus (-) “FIRST_FLOOR_ELEV_LEGACY”. 
 """
 
-import pandas as pd
 import random
 import os
 import sys
