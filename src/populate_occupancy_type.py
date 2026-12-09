@@ -319,11 +319,11 @@ def main(in_fc, basket_type):
         add_fields(in_fc=in_fc)
 
         # Populate the Occupancy_Type field for uniform datasets
-        if basket_type == "Uniform":
+        if basket_type == "uniform":
             populate_occupancy_uniform(in_fc=in_fc)
 
         # Populate the Occupancy_Type field for uncorrelated datasets            
-        elif basket_type == "Uncorrelated":
+        elif basket_type == "uncorrelated":
             populate_occup_type(in_fc=in_fc, building_type="RESIDENTIAL_UNIT", occup_type="RES3A")
 
             populate_occup_type(in_fc=in_fc, building_type="MOBILE_MANUFACTURED_HOME", occup_type="RES2")
