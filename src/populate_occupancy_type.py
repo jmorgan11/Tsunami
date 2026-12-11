@@ -303,7 +303,7 @@ def populate_soccupid_field(in_fc):
         arcpy.management.SelectLayerByAttribute(in_layer_or_view=in_fc, selection_type="CLEAR_SELECTION")  
 
 
-def main(in_fc, basket_type):
+def main(in_fc, basket_type, verbose=False):
     """
     Main function.
 
@@ -315,49 +315,67 @@ def main(in_fc, basket_type):
         None
     """
     try:
+        if verbose: print(f"Populating Occupancy_Type: {basket_type} for {in_fc}")
+
         # Add needed fields
+        if verbose: print("Add needed fields.")
         add_fields(in_fc=in_fc)
 
         # Populate the Occupancy_Type field for uniform datasets
         if basket_type == "uniform":
+            if verbose: print("Populate the Occupancy_Type field for uniform datasets.")
             populate_occupancy_uniform(in_fc=in_fc)
 
-        # Populate the Occupancy_Type field for uncorrelated datasets            
+        # Populate the Occupancy_Type field for uncorrelated datasets
         elif basket_type == "uncorrelated":
+            if verbose: print("Populate the Occupancy_Type field for uncorrelated datasets.")
+
+            if verbose: print("Populating RESIDENTIAL_UNIT: RES3A")
             populate_occup_type(in_fc=in_fc, building_type="RESIDENTIAL_UNIT", occup_type="RES3A")
 
+            if verbose: print("Populating MOBILE_MANUFACTURED_HOME: RES2")
             populate_occup_type(in_fc=in_fc, building_type="MOBILE_MANUFACTURED_HOME", occup_type="RES2")
 
+            if verbose: print("Populating ONE_TO_FOUR_FAMILY_BUILDING: RES1, RES3A, RES3B")
             populate_occup_type_by_percent(in_fc=in_fc, building_type="ONE_TO_FOUR_FAMILY_BUILDING", 
                                            occup_types=["RES1", "RES3A", "RES3B"], percentages_dict=HI_PCTS)
-            
+
+            if verbose: print("Populating RESIDENTIAL_CONDOMINIUM_BUILDING: RES3A")
             populate_occup_type(in_fc=in_fc, building_type="RESIDENTIAL_CONDOMINIUM_BUILDING", occup_type="RES3A",
                                 low_num_units=1, high_num_units=2)
 
+            if verbose: print("Populating RESIDENTIAL_CONDOMINIUM_BUILDING: RES3B")
             populate_occup_type(in_fc=in_fc, building_type="RESIDENTIAL_CONDOMINIUM_BUILDING", occup_type="RES3B",
-                                low_num_units=3, high_num_units=4)       
+                                low_num_units=3, high_num_units=4)
 
+            if verbose: print("Populating RESIDENTIAL_CONDOMINIUM_BUILDING: RES3C")
             populate_occup_type(in_fc=in_fc, building_type="RESIDENTIAL_CONDOMINIUM_BUILDING", occup_type="RES3C",
-                                low_num_units=5, high_num_units=9)                  
+                                low_num_units=5, high_num_units=9)
 
+            if verbose: print("Populating RESIDENTIAL_CONDOMINIUM_BUILDING: RES3D")
             populate_occup_type(in_fc=in_fc, building_type="RESIDENTIAL_CONDOMINIUM_BUILDING", occup_type="RES3D",
-                                low_num_units=10, high_num_units=19)     
+                                low_num_units=10, high_num_units=19)
 
+            if verbose: print("Populating RESIDENTIAL_CONDOMINIUM_BUILDING: RES3E")
             populate_occup_type(in_fc=in_fc, building_type="RESIDENTIAL_CONDOMINIUM_BUILDING", occup_type="RES3E",
-                                low_num_units=20, high_num_units=50)       
+                                low_num_units=20, high_num_units=50)
 
+            if verbose: print("Populating RESIDENTIAL_CONDOMINIUM_BUILDING: RES3F")
             populate_occup_type(in_fc=in_fc, building_type="RESIDENTIAL_CONDOMINIUM_BUILDING", occup_type="RES3F",
-                                low_num_units=0, high_num_units=51)          
+                                low_num_units=0, high_num_units=51)
 
+            if verbose: print("Populating OTHER_RESIDENTIAL_BUILDING: RES4, RES5, RES6")
             populate_occup_type_by_percent(in_fc=in_fc, building_type="OTHER_RESIDENTIAL_BUILDING", 
-                                           occup_types=["RES4", "RES5", "RES6"], percentages_dict=HI_PCTS)  
+                                           occup_types=["RES4", "RES5", "RES6"], percentages_dict=HI_PCTS)
 
+            if verbose: print("Populating NON_RESIDENTIAL_BUILDING: REMAINING BUILDING TYPES")
             non_res_bld_list = ["COM1", "COM2", "COM3", "COM4", "COM5", "COM6", "COM7", "COM8", "COM9",
                                 "COM10", "IND1", "IND2", "IND3", "IND4", "IND5", "IND6", "AGR1", "REL1",
                                 "GOV1", "GOV2", "EDU1", "EDU2"]
             populate_occup_type_by_percent(in_fc=in_fc, building_type="NON_RESIDENTIAL_BUILDING", 
-                                           occup_types=non_res_bld_list, percentages_dict=HI_PCTS)    
+                                           occup_types=non_res_bld_list, percentages_dict=HI_PCTS)
 
+            if verbose: print("Populating Specific Occupancy Field")
             populate_soccupid_field(in_fc=in_fc)                                              
         else:
             print(f"ERROR: {basket_type} was not found. Exiting...")
@@ -371,6 +389,7 @@ def main(in_fc, basket_type):
 if __name__ == '__main__':
     script_dir = Path(__file__).parent
     out_folder = os.path.join(script_dir.parent, "outputs")
-    feature_class = os.path.join(out_folder, "Milliman_Uncorrelated\\Hold.gdb\\HI_tsu_unc_mb")
+    feature_class = os.path.join(
+        out_folder, "Milliman_Uncorrelated","hi_tsu_unc_mb_2026_12_09.gdb","hi_tsu_unc_mb_points")
 
-    main(in_fc=feature_class, basket_type="Uncorrelated")
+    main(in_fc=feature_class, basket_type="uncorrelated", verbose=True)

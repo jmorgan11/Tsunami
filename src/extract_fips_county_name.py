@@ -79,10 +79,10 @@ def main(in_fc, hazus_counties):
 
 if __name__ == "__main__":
     script_dir = Path(__file__).parent
-    data_folder = os.path.join(script_dir.parent, "data")
     out_folder = os.path.join(script_dir.parent, "outputs")
-    hazus_counties_fc = os.path.join(data_folder, "Hazus_Data.gdb\\Counties")
     feature_class = os.path.join(
-        out_folder, "Milliman_Uniform\hi_uni_2026_10_01.gdb\\hi_uni_points"
-    )
+        out_folder, "Milliman_Uncorrelated","hi_tsu_unc_mb_2026_12_09.gdb","hi_tsu_unc_mb_points")
+    data_folder = os.path.join(script_dir.parent, "data")
+    hazus_counties_fc = os.path.join(data_folder, "Hazus_Data.gdb\\Counties")
+
     main(in_fc=feature_class, hazus_counties=hazus_counties_fc)
