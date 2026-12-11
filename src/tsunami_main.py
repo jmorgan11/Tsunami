@@ -95,19 +95,8 @@ TSU_CSV_FIELDS = [
 REQ_FIELDS = ("accntnum", "LON", "LAT")
 
 
-def main(
-    in_csv,
-    out_folder,
-    tsunami_polygon,
-    hazus_counties,
-    census_tract_data,
-    census_blocks_data,
-    dem,
-    process_fields,
-    ubc_97_fc,
-    state_name,
-    basket_name,
-):
+def main(in_csv,  out_folder, tsunami_polygon, hazus_counties, census_tract_data,
+         census_blocks_data, dem, process_fields, ubc_97_fc, state_name, basket_name):
     """
     Main processing function.
 
@@ -142,24 +131,22 @@ def main(
             print(f"ERROR: The field {required_column} is missing.")
             sys.exit(1)
 
-    # Create the file geodatabase - DONE
+    # Create the file geodatabase
     print("Creating the file geodatabase...")
     current_date = datetime.datetime.now().strftime("%Y_%m_%d")
     file_gdb_path = create_file_gdb.main(
-        folder_path=out_folder, gdb_name=csv_name.replace(".csv", f"_{current_date}")
-    )
+        folder_path=out_folder, gdb_name=csv_name.replace(".csv", f"_{current_date}"))
 
-    # Convert the CSV to a feature class - DONE
+    # Convert the CSV to a feature class
     print("Converting CSV...")
     fc_name = convert_from_csv.main(file_gdb_path=file_gdb_path, csv_path=in_csv)
 
-    # Clip the feature class to the tsunami polygons - DONE
+    # Clip the feature class to the tsunami polygons
     print("Clipping points...")
     clipped_fc_name = clip_feature_class.main(
-        in_fc=os.path.join(file_gdb_path, fc_name), tsunami_polygon=tsunami_polygon
-    )
+        in_fc=os.path.join(file_gdb_path, fc_name), tsunami_polygon=tsunami_polygon)
 
-    # Create a full path to the Points - DONE
+    # Create a full path to the Points
     fc_path = str(os.path.join(file_gdb_path, clipped_fc_name))
 
     # Create a CSV from the points with USGS elevation values
@@ -241,7 +228,7 @@ def main(
     print("Populating the Occupancy_Type field...")
     populate_occupancy_type.main(in_fc=fc_path, basket_type=basket_name)
 
-    # Populate the PerSqftAvgVal field
+    # Populate the PerSqftAvgVal field (NOTE: This must be after the Occupancy_Type code.)
     print("Populating the PerSqftAvgVal field...")
     populate_per_sq_ft_avg_val.main(in_fc=fc_path)
 
