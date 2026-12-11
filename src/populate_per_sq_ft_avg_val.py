@@ -313,6 +313,7 @@ def main(in_fc, verbose=False):
 
     Arguments:
         in_fc - Path to the feature class to process.
+        verbose - True/False to have print statements appear.
 
     Returns:
         None
@@ -320,27 +321,27 @@ def main(in_fc, verbose=False):
     if verbose: print(f"Processing {in_fc}")
 
     # Add field if needed
-    if verbose: print(f"Add fields.")
+    if verbose: print("Add fields.")
     add_fields(in_fc=in_fc)
 
     # Calculate no Basement
-    if verbose: print(f"Calculate no Basement.")
+    if verbose: print("Calculate no Basement.")
     calc_res1_no_basement(in_fc=in_fc)
 
     # Get unique FIPs codes
-    if verbose: print(f"Get unique FIPs codes.")
+    if verbose: print("Get unique FIPs codes.")
     fips_codes = get_fips_list(in_fc=in_fc)
 
     # Calculate Building Value Average field
-    if verbose: print(f"Calculate Building Value Average field.")
+    if verbose: print("Calculate Building Value Average field.")
     calc_building_value_average_field(in_fc=in_fc, in_fips_list=fips_codes)
 
     # Calculate RES1 buildings with a Basement
-    if verbose: print(f"Calculate RES1 buildings with a Basement.")
+    if verbose: print("Calculate RES1 buildings with a Basement.")
     calc_res1_with_basement(in_fc=in_fc)
 
     # Calculate the remaining building types
-    if verbose: print(f"Calculate the remaining building types.")
+    if verbose: print("Calculate the remaining building types.")
     calc_based_on_occupancy_type(in_fc=in_fc)
 
     if verbose: print(f"Done.")
