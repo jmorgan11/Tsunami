@@ -220,13 +220,13 @@ def main(in_csv,  out_folder, tsunami_polygon, hazus_counties, census_tract_data
     print("Populating the ValCont field...")
     populate_val_cont.main(in_fc=fc_path)
 
-    # Populate the LMH_Rise and Building Height fields
-    print("Populating the LMH_Rise and Building Height fields...")
-    populate_lmh_rise_and_bldg_ht.main(in_fc=fc_path)
-
     # Populate the Occupancy_Type
     print("Populating the Occupancy_Type field...")
     populate_occupancy_type.main(in_fc=fc_path, basket_type=basket_name)
+
+    # Populate the LMH_Rise and Building Height fields (NOTE: This must be after the Occupancy_Type code.)
+    print("Populating the LMH_Rise and Building Height fields...")
+    populate_lmh_rise_and_bldg_ht.main(in_fc=fc_path)    
 
     # Populate the PerSqftAvgVal field (NOTE: This must be after the Occupancy_Type code.)
     print("Populating the PerSqftAvgVal field...")
